@@ -12,6 +12,16 @@ picks what feels right from rendered samples. Design:
 - No project material in this repo: recordings, transcripts and project folders live
   beside the material they describe.
 
+## Approval
+
+A plan in `docs/plans/ready/` or `docs/plans/ongoing/` is approved for what it states. An
+agent builds it in a branch, opens a pull request with `Plan: <slug>` in its body, and
+**merges it itself** (`gh pr merge <n> --merge --delete-branch`) once CI is green, or, while
+the repo has no CI, once `uv run pytest -m "not gpu and not slow"` passes; no waiting for
+Álvaro (Álvaro, 2026-12-09). Ideas in `docs/plans/ideas/` are not pre-approved; any spend,
+login or anything sent to another person stays his. Markdown-only changes go straight to
+`master`.
+
 ## Shared agent setup
 
 <!-- base:setup -->
