@@ -2,7 +2,7 @@
 
 **Priority:** medium — 14 of 68 commits in 90 days were fixes, and the public repo has no CI: the suite runs only when someone remembers
 **Gate:** none
-**Next:** add the workflow
+**Next:** add `.github/workflows/tests.yml` in one PR (`Plan: ci-fast-tests`); its own first run is the test; merge it yourself once that run is green (AGENTS.md `## Approval`)
 
 **Decided (Álvaro, 2026-11-21, in the decision deck):** yes, a GitHub Actions check of the fast tests on every push and pull request, without the GPU packages.
 
@@ -29,8 +29,8 @@ Dependency category: true external (GitHub Actions), but nothing in the code cha
 `uv sync --frozen --no-install-package torch --no-install-package torchaudio` plus the
 `nvidia-*` and `triton` packages (listed once in the workflow), and the `AGENTS.md`
 pytest command. If an import at collection needs torch, that test gets the `slow`
-marker rather than CI installing torch. After `review-page-browser-tests` lands, the job
-also runs `uv run playwright install --with-deps chromium`.
+marker rather than CI installing torch. After `review-page-browser-tests` lands (still an idea on
+2026-12-09), the job also runs `uv run playwright install --with-deps chromium`.
 
 **Alternatives considered:** a plain `uv sync` — lost: several GB of CUDA wheels per
 run for code the fast suite never imports. Moving `stable-ts` into a `captions` optional
@@ -51,8 +51,7 @@ As of 2026-09-30:
 
 ## Approval
 
-**Needs your yes** — the `Gate` question; recommended answer: yes, because Actions are free
-on a public repo, the install skips the heavy wheels, and the suite already exists.
+Decided 2026-11-21 (Álvaro), in the decision deck: yes (the line under the title).
 
 ## Out of scope
 
