@@ -1,5 +1,8 @@
 # subtitler — design
 
+**Summary:** Captions force the written transcript onto the audio, report drift rather than change the text, render through ASS, and tone-map to SDR BT.709 before burn-in.
+**Binds:** src/talk_studio/captions/**, style.toml
+
 Date: 2026-08-24
 
 ## Purpose
