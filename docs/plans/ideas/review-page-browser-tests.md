@@ -84,4 +84,5 @@ seen running.
 
 - Visual or screenshot comparison of the page's look.
 - Changing review behaviour; a bug the tests find gets its own fix.
-- Running these tests in CI (see `ci-fast-tests`).
+- Running these tests in CI: `.github/workflows/tests.yml` runs the fast suite, and will then need
+  `uv run --no-sync playwright install --with-deps chromium`.
