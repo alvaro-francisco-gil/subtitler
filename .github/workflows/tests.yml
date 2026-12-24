@@ -1,0 +1,40 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # stable-ts pulls these in; the fast suite never imports them, and they are
+      # several GB. Tests that need them are marked gpu or slow.
+      SKIP_PACKAGES: >-
+        torch torchaudio triton
+        cuda-bindings cuda-pathfinder cuda-toolkit
+        nvidia-cublas nvidia-cuda-cupti nvidia-cuda-nvrtc nvidia-cuda-runtime
+        nvidia-cudnn-cu13 nvidia-cufft nvidia-cufile nvidia-curand
+        nvidia-cusolver nvidia-cusparse nvidia-cusparselt-cu13
+        nvidia-nccl-cu13 nvidia-nvjitlink nvidia-nvshmem-cu13 nvidia-nvtx
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      # setup-uv publishes no moving major tag, so the version is spelled out.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+          enable-cache: true
+      - name: Install without the GPU packages
+        run: |
+          skip=()
+          for package in $SKIP_PACKAGES; do skip+=(--no-install-package "$package"); done
+          uv sync --frozen "${skip[@]}"
+      # --no-sync: a plain `uv run` would install the skipped packages again.
+      - run: uv run --no-sync pytest -m "not gpu and not slow"
