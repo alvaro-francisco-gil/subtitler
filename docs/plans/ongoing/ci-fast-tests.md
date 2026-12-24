@@ -2,7 +2,7 @@
 
 **Priority:** medium — 14 of 68 commits in 90 days were fixes, and the public repo has no CI: the suite runs only when someone remembers
 **Gate:** none
-**Next:** add `.github/workflows/tests.yml` in one PR (`Plan: ci-fast-tests`); its own first run is the test; merge it yourself once that run is green (AGENTS.md `## Approval`)
+**Next:** the workflow is built on branch `enh/plan-subtitler-ci` (started 2026-12-24); open the PR (`Plan: ci-fast-tests`), whose own first run is the test, and merge it once that run is green (AGENTS.md `## Approval`)
 
 **Decided (Álvaro, 2026-11-21, in the decision deck):** yes, a GitHub Actions check of the fast tests on every push and pull request, without the GPU packages.
 
